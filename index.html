@@ -3,94 +3,207 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>hypr | Video editor</title>
-<meta name="description" content="Video editing portfolio: Roblox and gaming videos for YouTube creators.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<title>HYPR | Video editor</title>
+<meta name="description" content="HYPR edits gaming and Roblox videos for YouTube creators in Adobe Premiere Pro.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#14111f;--card:#201b31;--text:#f1eefb;--mute:#aaa3c4;--hi:#8f7bff}
+:root{color-scheme:dark;--bg:#0c0b12;--panel:#171522;--line:#2b2840;--text:#f4f3f8;--mute:#a5a1b8;--hi:#8b72ff}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:500 1rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.65 Archivo,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-nav,section,footer{max-width:1040px;margin:auto;padding:20px}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav b{margin-right:auto}
-section{padding-top:64px}
-h1{font-size:clamp(3.5rem,14vw,9rem);line-height:1;font-weight:800}
-h2{font-size:2rem;margin-bottom:20px}
-.line{height:14px;margin:24px 0;border-radius:3px;background:linear-gradient(90deg,var(--hi) 0 34%,transparent 0 35%,#ff8fb1 0 58%,transparent 0 59%,#6fe0c2 0)}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-.vid button{all:unset;cursor:pointer;display:block;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--card)}
-.vid img,.vid iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
-.vid iframe{aspect-ratio:16/9;border-radius:10px}
-.vid p{margin-top:8px}
-small,.vid span{color:var(--mute)}
-.ch{display:flex;gap:16px;align-items:center;background:var(--card);padding:18px;border-radius:14px}
-.ch img{width:72px;height:72px;border-radius:50%}
-.btn{display:inline-block;background:var(--hi);color:#14111f;padding:10px 22px;border-radius:8px;font-weight:800;margin:0 8px 8px 0}
-a:focus-visible,button:focus-visible{outline:3px solid #fff!important;outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:#0c0b12ee;border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:14px;font-size:.92rem;color:var(--mute)}
+nav b{margin-right:auto;color:var(--text);font:900 1.2rem/1.4 Archivo,sans-serif;font-stretch:125%}
+nav a:hover,nav a.on{color:var(--text)}
+.hero{position:relative;overflow:hidden;min-height:92vh;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center;padding:40px 20px 190px}
+h1{font-size:clamp(4.5rem,22vw,15rem);line-height:.9;font-weight:900;font-stretch:125%}
+.role{font-weight:700;margin:22px 0 8px}
+.hero p{color:var(--mute);max-width:34rem}
+.btn{display:inline-block;padding:13px 26px;border-radius:8px;border:1px solid var(--line);font-weight:700;cursor:pointer;background:none;color:var(--text);font-family:inherit;transition:.2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--hi)}
+.main{background:var(--hi);border-color:var(--hi);color:#0c0b12}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:28px}
+.tl{position:absolute;left:0;right:0;bottom:48px;height:92px;opacity:.55}
+.tl i{display:block;height:24px;margin-bottom:8px;width:200%;background:repeating-linear-gradient(90deg,var(--line) 0 140px,transparent 0 146px,#4a3d8f 0 230px,transparent 0 236px);animation:roll 40s linear infinite}
+.tl i:nth-child(2){animation-duration:60s;margin-left:-70px}
+.tl i:nth-child(3){animation-duration:30s;margin-left:-190px}
+.tl:after{content:"";position:absolute;left:50%;top:-10px;bottom:0;width:2px;background:var(--hi)}
+@keyframes roll{to{transform:translateX(-472px)}}
+.scroll{position:absolute;bottom:12px;font-size:.8rem;color:var(--mute)}
+section.wrap{padding-block:96px 0}
+h2{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;font-weight:850;font-stretch:115%;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tabs .btn{padding:8px 16px;font-size:.9rem}
+.tabs .btn[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card:first-child{grid-column:1/-1}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--hi)}
+.card[hidden]{display:none}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.06)}
+.thumb span{position:absolute;right:12px;bottom:12px;background:#000c;color:#fff;padding:4px 12px;border-radius:6px;font:700 .85rem Archivo,sans-serif}
+.card div{padding:16px 20px}
+.card h3{font-size:1.1rem;line-height:1.35}
+small{color:var(--mute);font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-block:1px solid var(--line)}
+.stats div{padding:32px 8px}
+.stats b{display:block;font:900 clamp(3rem,8vw,5rem)/1.1 Archivo,sans-serif;font-stretch:115%;font-variant-numeric:tabular-nums}
+.note{display:block;margin-top:12px}
+.clients{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.client{display:flex;gap:20px;align-items:center;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:.25s}
+.client:hover{border-color:var(--hi);transform:translateY(-4px)}
+.client img{width:96px;height:96px;border-radius:50%}
+.client strong{display:block;font-size:1.5rem}
+.about{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.lead{font-size:1.45rem;line-height:1.45;font-weight:600;margin-bottom:18px}
+.about p+p{color:var(--mute);margin-top:12px}
+dl div{border-top:1px solid var(--line);padding:18px 0}
+dt{color:var(--mute);font-size:.9rem}
+dd{font-weight:700;font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips span{border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:.9rem}
+.cta{text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:64px 20px}
+.cta p{color:var(--mute)}
+footer{text-align:center;padding:64px 20px 32px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(24px);transition:.6s}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<nav><b>hypr</b><a href="#portfolio">Portfolio</a><a href="#channels">Clients</a><a href="#about">About</a><a href="#contact">Get a quote</a></nav>
+<header><nav class="wrap"><b>HYPR</b><a href="#portfolio">Portfolio</a><a href="#stats">Stats</a><a href="#clients">Clients</a><a href="#about">About</a><a href="#contact">Get a quote</a></nav></header>
 
-<section>
-  <h1>hypr</h1>
-  <div class="line"></div>
-  <p>Video editor for Roblox and gaming YouTube channels.</p>
+<div class="hero">
+  <h1>HYPR</h1>
+  <p class="role">VIDEO EDITOR — ADOBE PREMIERE PRO</p>
+  <p>I turn Roblox and gaming footage into YouTube videos that keep people watching.</p>
+  <div class="row"><a class="btn main" href="#portfolio">View my portfolio</a><a class="btn" href="#contact">Get a quote</a></div>
+  <div class="tl" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a class="scroll" href="#portfolio">Scroll ↓</a>
+</div>
+
+<main>
+<section class="wrap" id="portfolio"><h2>Selected edits</h2>
+  <div class="tabs"></div><div class="grid"></div>
 </section>
 
-<section id="portfolio"><h2>Portfolio</h2><div class="grid" id="videos"></div></section>
+<section class="wrap rv" id="stats"><h2>The numbers</h2>
+  <div class="stats">
+    <div><b data-n="1152">1,152</b>combined views on the edits above</div>
+    <div><b data-n="5">5</b>videos featured</div>
+    <div><b data-n="2">2</b>channels worked with</div>
+    <div><b data-n="4">4</b>years of editing</div>
+  </div>
+  <small class="note">Public YouTube view counts for these five videos only, as of December 22, 2026.</small>
+</section>
 
-<section id="channels"><h2>Channels I’ve edited for</h2><div class="grid">
-  <a class="ch" href="https://www.youtube.com/channel/UC9RoWqlMHaEY0pHVwrxuaBQ" target="_blank" rel="noopener">
+<section class="wrap rv" id="clients"><h2>Channels I’ve edited for</h2><div class="clients">
+  <a class="client" href="https://www.youtube.com/channel/UC9RoWqlMHaEY0pHVwrxuaBQ" target="_blank" rel="noopener">
     <img src="https://yt3.ggpht.com/bhSlFrymDvWVCSQ17oYuwmFZWsP-XetWhPyr1dvelPuj193VvyBGMSnLCQNNDiVCeAyEuUOJo0o=s800-c-k-c0x00ffffff-no-rj" alt="Reload profile picture">
-    <div><strong>Reload</strong><br><small>5.71K subscribers</small></div></a>
-  <a class="ch" href="https://www.youtube.com/channel/UCocnxSdw3wT2KmYBI-I5rYg" target="_blank" rel="noopener">
+    <span><strong>Reload</strong>5.71K subscribers<br><small>Visit channel</small></span></a>
+  <a class="client" href="https://www.youtube.com/channel/UCocnxSdw3wT2KmYBI-I5rYg" target="_blank" rel="noopener">
     <img src="https://yt3.ggpht.com/wZ1qbHA1OGmZYAyTzA6pax3hBKibrPAuLZu5OQCrkVzqlYGs2lWV4uWpN_0QUoRoW8y5dxpk=s800-c-k-c0x00ffffff-no-rj" alt="Flumzee profile picture">
-    <div><strong>Flumzee</strong><br><small>905 subscribers</small></div></a>
+    <span><strong>Flumzee</strong>905 subscribers<br><small>Visit channel</small></span></a>
 </div></section>
 
-<section id="about"><h2>About me</h2>
-  <p>I edit gaming videos, mostly Roblox. I cut for pace, keep the funny moments in and make each video easy to watch to the end.</p>
-</section>
+<section class="wrap rv" id="about"><h2>About me</h2><div class="about">
+  <div>
+    <p class="lead">Hi, I’m hypr. I’m 14, and I’ve been editing since I was 10.</p>
+    <p>Over the last four years I’ve built my skills in Adobe Premiere Pro, with a focus on gaming content, especially Roblox videos for YouTube.</p>
+    <p>I care about edits that are engaging and entertaining. I keep refining my style so each video stands out, and despite my age I already have a strong sense of what keeps content fun to watch.</p>
+  </div>
+  <dl>
+    <div><dt>Experience</dt><dd>4 years, since age 10</dd></div>
+    <div><dt>Software</dt><dd>Adobe Premiere Pro</dd></div>
+    <div><dt>Specialties</dt><dd class="chips"><span>Roblox</span><span>Gaming videos</span><span>YouTube long-form</span><span>Challenge videos</span></dd></div>
+  </dl>
+</div></section>
 
-<section id="contact"><h2>Get a quote</h2>
-  <p style="margin-bottom:16px">Like what you see? Message me.</p>
-  <!-- CHANGE THESE LINKS to your own -->
-  <a class="btn" href="https://discord.com/users/YOUR_ID">Discord</a>
-  <a class="btn" href="https://x.com/YOUR_HANDLE">X</a>
-  <a class="btn" href="mailto:you@example.com">Email</a>
-</section>
-
-<footer><small>© 2026 hypr</small></footer>
+<section class="wrap rv" id="contact"><div class="cta">
+  <h2>Have a video to edit?</h2>
+  <p>Send me your channel, your footage length and your deadline.</p>
+  <div class="row" id="links"></div>
+</div></section>
+</main>
+<footer><small>© 2026 HYPR</small></footer>
 
 <script>
-// To add a video: [YouTube ID, title, channel]
+// PUT YOUR REAL LINKS BETWEEN THE QUOTES
+const contact = { Discord: "", X: "" };
+
 const videos = [
-  ["FXRBtEQny7w", "I Tried \"Steal An Egg\" For The First Time.. (Roblox)", "Reload"],
-  ["eSw-B5TEiQI", "If I die in Animal Hospital, the video ENDS.. (Roblox)", "Reload"],
-  ["3Ja7QaxnPKI", "Playing Arsenal as a Verified...", "Flumzee"],
-  ["Iz4LF28er2M", "I Tried \"+1 Speed Keyboard Escape\" for the First Time", "Reload"],
-  ["VdcBW3QvxVo", "HOW TO BECOME IMMORTAL IN ANIMAL HOSPITAL.. (Roblox)", "Reload"]
+  ["FXRBtEQny7w","I Tried \"Steal An Egg\" For The First Time.. (Roblox)","Reload","First plays","10:45"],
+  ["eSw-B5TEiQI","If I die in Animal Hospital, the video ENDS.. (Roblox)","Reload","Challenges","10:12"],
+  ["3Ja7QaxnPKI","Playing Arsenal as a Verified...","Flumzee","Gameplay","9:20"],
+  ["Iz4LF28er2M","I Tried \"+1 Speed Keyboard Escape\" for the First Time","Reload","First plays","8:01"],
+  ["VdcBW3QvxVo","HOW TO BECOME IMMORTAL IN ANIMAL HOSPITAL.. (Roblox)","Reload","Challenges","14:24"]
 ];
-for (const [id, title, channel] of videos) {
-  const el = document.createElement("div");
-  el.className = "vid";
-  el.innerHTML = `<button><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt=""></button><p></p><span></span>`;
-  el.querySelector("p").textContent = title;
-  el.querySelector("span").textContent = channel;
-  const button = el.querySelector("button");
-  button.setAttribute("aria-label", "Play " + title);
-  button.onclick = () => {
-    const f = document.createElement("iframe");
+const $ = s => document.querySelector(s);
+const make = (tag, cls, text) => Object.assign(document.createElement(tag), {className: cls, textContent: text || ""});
+
+const cards = videos.map(([id, title, channel, cat, time]) => {
+  const card = make("article", "card");
+  card.dataset.cat = cat;
+  const btn = make("button", "thumb");
+  btn.setAttribute("aria-label", "Play " + title);
+  const img = make("img", "");
+  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+  img.alt = "";
+  btn.append(img, make("span", "", "▶ " + time));
+  btn.onclick = () => {
+    const f = make("iframe", "thumb");
     f.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
     f.title = title;
     f.allow = "autoplay; fullscreen; encrypted-media";
     f.referrerPolicy = "strict-origin-when-cross-origin";
-    button.replaceWith(f);
+    btn.replaceWith(f);
   };
-  document.getElementById("videos").append(el);
+  const info = make("div", "");
+  info.append(make("h3", "", title), make("small", "", `${channel}, ${cat.toLowerCase()}`));
+  card.append(btn, info);
+  $(".grid").append(card);
+  return card;
+});
+
+["All", "Challenges", "First plays", "Gameplay"].forEach((name, i) => {
+  const b = make("button", "btn", name);
+  b.setAttribute("aria-pressed", i === 0);
+  b.onclick = () => {
+    document.querySelectorAll(".tabs .btn").forEach(x => x.setAttribute("aria-pressed", x === b));
+    cards.forEach(c => c.hidden = name !== "All" && c.dataset.cat !== name);
+  };
+  $(".tabs").append(b);
+});
+
+for (const [name, url] of Object.entries(contact)) {
+  const a = make("a", "btn main", url ? "Message me on " + name : name + " coming soon");
+  if (url) Object.assign(a, {href: url, target: "_blank", rel: "noopener"});
+  $("#links").append(a);
+}
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-n]").forEach(el => {
+      let start;
+      const step = t => {
+        start ??= t;
+        const p = Math.min((t - start) / 1200, 1);
+        el.textContent = Math.round(el.dataset.n * p).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }), {threshold: .15});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
 }
 </script>
 </body>
